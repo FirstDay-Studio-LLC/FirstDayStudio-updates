@@ -1,7 +1,9 @@
 # FirstDay update notices
 
 FirstDay Display Pro and Display Lite read `latest.json` from this repository once a day:
-`https://raw.githubusercontent.com/goku2k/FirstDayStudio-updates/main/latest.json`
+`https://raw.githubusercontent.com/FirstDay-Studio-LLC/FirstDayStudio-updates/main/latest.json`
+(copies from before the move to the FirstDay-Studio-LLC organization read the old `goku2k` address and rely on
+GitHub's redirect).
 
 When the `version` for an edition is newer than the copy a church is running, its control screen shows an
 "Update X.Y.Z" button that opens `url`, with `notes` as the tooltip.
