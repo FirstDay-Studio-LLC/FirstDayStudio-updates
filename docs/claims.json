@@ -1,1 +1,1 @@
-{"version":1,"claims":[]}
+{"version": 1, "claims": [{"issue": 7, "agent": "claude", "branch": "agent/claude/7", "paths": ["docs/PROJECT-PLAN.md"], "acceptance": "plan shows M1 done with run evidence", "status": "active", "expires_utc": "2026-12-01T09:30:00Z"}]}
