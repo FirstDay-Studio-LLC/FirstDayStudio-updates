@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.10.2",
+    "version": "2.11.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Nothing in Display Pro's program changes. This version is the first to reach firstdaystudio.app by itself: the release now sends the installer to the website (FirstDay Downloads), and the update feed offers it once the website serves it."
+    "notes": "Upgrade from FirstDay Display Lite: installing Display Pro on a PC with Display Lite (and no Display Pro data) now takes Lite over, as it already does for the Announcement Board."
   },
   "studio": {
-    "version": "2.10.2",
+    "version": "2.11.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Nothing in Display Pro's program changes. This version is the first to reach firstdaystudio.app by itself: the release now sends the installer to the website (FirstDay Downloads), and the update feed offers it once the website serves it."
+    "notes": "Upgrade from FirstDay Display Lite: installing Display Pro on a PC with Display Lite (and no Display Pro data) now takes Lite over, as it already does for the Announcement Board."
   },
   "lite": {
-    "version": "2.10.2",
+    "version": "2.11.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Nothing in Lite's program changes. This version is the first to reach firstdaystudio.app by itself: the release now sends the installer to the website (FirstDay Downloads), and the update feed offers it once the website serves it."
+    "notes": "Phone remote pairing code. The \"Phone\" dialog's \"Open the remote\" QR code now also carries this PC's certificate fingerprint (after #fdpair= in the address), the same pairing code as FirstDay Display Pro."
   }
 }
