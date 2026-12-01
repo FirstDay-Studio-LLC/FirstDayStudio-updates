@@ -1,10 +1,10 @@
 # FirstDay update feed — Shared Project Plan
 
-**Status:** Live feed. `latest.json` offers 2.8.0 for Display Pro (`pro`, and `studio` for older copies) and Display Lite (`lite`). Display Pro and Lite 2.9.0 and 2.10.0 are released on GitHub but not yet offered by the feed (see M1).
+**Status:** Live feed, M0 and M1 complete. `latest.json` offers 2.10.2 for Display Pro (`pro`, and `studio` for older copies) and Display Lite (`lite`), moved automatically by the Update feed workflow after the 2.10.2 releases uploaded their installers to firstdaystudio.app.
 **Audience:** Claude, ChatGPT, Codex, human contributors.
-**Owner action required:** repository visibility or organization settings; creating the website publishing key (`SITE_PUBLISH_KEY`).
+**Owner action required:** repository visibility or organization settings. (`SITE_PUBLISH_KEY` was added on 2026-11-30.)
 **Code location:** `FirstDay-Studio-LLC/FirstDayStudio-updates`, branch `main` (`latest.json`, `tools/`, `.github/workflows/`). This repository is **public**.
-**Last verified:** 2026-11-29 against `main` at `0af7a58`.
+**Last verified:** 2026-12-01 against `main` at `fc45ea1`.
 
 This is part of FirstDay Display Pro and Display Lite. Their full plans are `docs/PROJECT-PLAN.md` in `FirstDay-Studio-LLC/FirstDayDisplayPro` and `FirstDay-Studio-LLC/FirstDayStudioLite`. This short plan covers only the feed and the shared publishing workflow.
 
@@ -14,10 +14,10 @@ Tell churches running Display Pro or Lite that a newer version exists, with a li
 
 ## 2. Current verified baseline
 
-- `latest.json`: `pro`, `studio` and `lite` at 2.8.0, all pointing to `https://firstdaystudio.app/#download` (PR #5 added `pro`).
+- `latest.json`: `pro`, `studio` and `lite` at 2.10.2, all pointing to `https://firstdaystudio.app/#download` (commit `fc45ea1` by github-actions, Update feed run 46566092696, 2026-12-01 03:06 UTC, success).
 - Display Pro `main` reads the organization address and the `pro` key, falling back to `studio` (`app/web/announcements.html`, `UPDATE_URL`). Display Lite `main` reads the organization address (`src/announcement-board.html`).
 - `publish-to-site.yml` (reusable, `ubuntu-latest`) is called by the release workflows. For Display Pro v2.10.0 (job "site / upload", Nov 26) it printed "SITE_PUBLISH_KEY is not set in this repository, so nothing was sent to the website".
-- `sync-feed.yml` runs every 30 minutes on `ubuntu-latest`; its runs succeed but report "No manifest on the site yet (/downloads/manifest.json: HTTP 404)" (run of Nov 29, 11:49 UTC), so the feed has not moved past 2.8.0.
+- `sync-feed.yml` runs on a schedule on `ubuntu-latest`; run 46566092696 found the 2.10.2 installers on firstdaystudio.app, checked them and moved the feed ("installers checked on firstdaystudio.app").
 
 ## 3. Organization, repositories and runners
 
@@ -41,15 +41,14 @@ Tell churches running Display Pro or Lite that a newer version exists, with a li
 **Exit:** a released version of each app reads the feed from the organization address.
 
 ### M1 — Automatic publishing working end to end
-- [ ] Owner: create the publishing key on the website (Settings > FirstDay Downloads) and add `SITE_PUBLISH_KEY` to FirstDayDisplayPro, FirstDayStudioLite and FirstDaySites.
-- [ ] Next release (or a re-run of the latest release's "site" job) uploads the installer; `/downloads/manifest.json` exists.
-- [ ] The Update feed workflow moves `pro`/`studio` and `lite` to that version.
+- [x] Owner: create the publishing key on the website (Settings > FirstDay Downloads) and add `SITE_PUBLISH_KEY` to FirstDayDisplayPro, FirstDayStudioLite and FirstDaySites.
+- [x] Next release (or a re-run of the latest release's "site" job) uploads the installer; `/downloads/manifest.json` exists.
+- [x] The Update feed workflow moves `pro`/`studio` and `lite` to that version.
 
-**Exit:** the feed offers the version that is actually downloadable, with no hand edits.
+**Exit:** the feed offers the version that is actually downloadable, with no hand edits. Met 2026-12-01: Display Pro and Lite 2.10.2 releases (runs 46559942239 and 46560027003, "site / upload" green) uploaded the installers, and Update feed run 46566092696 moved the feed to 2.10.2 (`fc45ea1`).
 
 ## 6. Known gaps and risks
 
-- Until M1, churches are offered 2.8.0 although 2.10.0 is released.
 - Older installed copies depend on GitHub's redirect from the old `goku2k` raw address.
 - A mistake here reaches every installed copy within a day.
 
@@ -63,4 +62,4 @@ Follow `AGENTS.md` (branches, claims registry, standing autonomous execution rul
 
 ## 9. Immediate next PR recommendation
 
-None in this repository until the owner adds `SITE_PUBLISH_KEY` (M1). Then verify the next sync run moves the feed and tick M1.
+None. The plan's milestones are complete; this repository only needs bug, security and build fixes until the Display Pro or Lite plans add feed work. Check after each Pro/Lite release that the Update feed run moved the feed.
