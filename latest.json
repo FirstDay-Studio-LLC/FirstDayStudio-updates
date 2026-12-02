@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.11.0",
+    "version": "2.12.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Upgrade from FirstDay Display Lite: installing Display Pro on a PC with Display Lite (and no Display Pro data) now takes Lite over, as it already does for the Announcement Board."
+    "notes": "Hymn library (Songs): public-domain hymns with their melody and every verse, ready to add as songs: All People That on Earth Do Dwell, Praise God from Whom All Blessings Flow (the Doxology), From All That Dwell Below the Skies, Amazing Grace, Joyful, Joyful, We Adore Thee, and Silent Night."
   },
   "studio": {
-    "version": "2.11.0",
+    "version": "2.12.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Upgrade from FirstDay Display Lite: installing Display Pro on a PC with Display Lite (and no Display Pro data) now takes Lite over, as it already does for the Announcement Board."
+    "notes": "Hymn library (Songs): public-domain hymns with their melody and every verse, ready to add as songs: All People That on Earth Do Dwell, Praise God from Whom All Blessings Flow (the Doxology), From All That Dwell Below the Skies, Amazing Grace, Joyful, Joyful, We Adore Thee, and Silent Night."
   },
   "lite": {
-    "version": "2.11.0",
+    "version": "2.12.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Phone remote pairing code. The \"Phone\" dialog's \"Open the remote\" QR code now also carries this PC's certificate fingerprint (after #fdpair= in the address), the same pairing code as FirstDay Display Pro."
+    "notes": "FirstDay Sites licenses (FirstDay Sites plan M3). A PC linked to FirstDay Sites whose church plan includes Display Lite (or Display Pro) gets its license from Sites: it is tied to this PC's machine code, renews when the PC syncs, and is removed when the plan no longer includes it or the PC is…"
   }
 }
