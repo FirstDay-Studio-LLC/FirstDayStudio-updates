@@ -34,15 +34,17 @@ export function fingerprint(key) {
 }
 
 // Short "what's new" text for the website and the update notice: the release notes without headings,
-// list marks, links or the licensing footer, cut at a sentence end before 300 characters.
+// list marks, links or the licensing footer, cut at a sentence end before 300 characters. It is never cut in the
+// middle of a sentence when a whole sentence fits (Display Lite 2.12.0's card once ended "...or the PC is…"); only
+// notes with no sentence end in their first 300 characters are cut at a word, with "…".
 export function shortNotes(md) {
   let t = String(md || '').split(/\n-{3,}\s*\n/)[0];
   t = t.replace(/^#+ .*$/gm, ' ').replace(/^\s*[-*+]\s+/gm, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
        .replace(/[*_`]/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
   if (t.length <= 300) return t;
-  const cut = t.slice(0, 300);
+  const cut = t.slice(0, 301); // a sentence ending exactly at character 300 still counts
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
-  return end > 80 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…';
+  return end > 0 ? cut.slice(0, end + 1) : cut.slice(0, 300).replace(/\s+\S*$/, '') + '…';
 }
 
 async function sha256File(path) {

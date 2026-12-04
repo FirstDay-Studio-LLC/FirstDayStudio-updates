@@ -55,6 +55,7 @@ Tell churches running Display Pro or Lite that a newer version exists, with a li
 ## 7. UX expectations
 
 - Notes are short and plain, for church volunteers (they appear as a tooltip). Follow the wording rules in the Display Pro plan.
+- The website's "What's new" text (`shortNotes` in `tools/publish-to-site.mjs`) is never cut in the middle of a sentence when a whole sentence fits in 300 characters; only notes with no sentence end at all are cut at a word with "…" (issue #9, Dec 4, 2026: Display Lite 2.12.0's card had ended "...or the PC is…"). Checked by `node tools/short-notes.test.mjs`.
 
 ## 8. Working agreement for Claude, ChatGPT and other agents
 
