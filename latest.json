@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.12.0",
+    "version": "2.13.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Hymn library (Songs): public-domain hymns with their melody and every verse, ready to add as songs: All People That on Earth Do Dwell, Praise God from Whom All Blessings Flow (the Doxology), From All That Dwell Below the Skies, Amazing Grace, Joyful, Joyful, We Adore Thee, and Silent Night."
+    "notes": "Trust on another Mac: the \"For other PCs\" folder now also has Trust-FirstDayDisplayPro.command."
   },
   "studio": {
-    "version": "2.12.0",
+    "version": "2.13.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Hymn library (Songs): public-domain hymns with their melody and every verse, ready to add as songs: All People That on Earth Do Dwell, Praise God from Whom All Blessings Flow (the Doxology), From All That Dwell Below the Skies, Amazing Grace, Joyful, Joyful, We Adore Thee, and Silent Night."
+    "notes": "Trust on another Mac: the \"For other PCs\" folder now also has Trust-FirstDayDisplayPro.command."
   },
   "lite": {
-    "version": "2.12.0",
+    "version": "2.13.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "FirstDay Sites licenses (FirstDay Sites plan M3). A PC linked to FirstDay Sites whose church plan includes Display Lite (or Display Pro) gets its license from Sites: it is tied to this PC's machine code, renews when the PC syncs, and is removed when the plan no longer includes it or the PC is…"
+    "notes": "TLS 1.3 for email and web connections (issue #86). The email import no longer forces TLS 1.2, and web requests (FirstDay Sites, license renewal, the PowerPoint add-in's WebView2 download) no longer leave TLS 1.3 out: Windows chooses, which is TLS 1.3 on Windows 11."
   }
 }
