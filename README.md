@@ -35,3 +35,11 @@ the public half. Without the secret, release workflows just print a notice.
 
 Callers use `publish-to-site.yml@main`, so a change here changes every app's publishing: review it like release code.
 
+### Training videos
+`.github/workflows/publish-videos-to-site.yml` sends the MP4 training videos on a release of the calling repository
+to firstdaystudio.app/training-videos/ (`publish-to-site.mjs --kind video`, the same key and signing; the website
+theme's `inc/video-upload.php` receives them). Videos already on the site are skipped and never replaced, so callers
+can send a whole set every time. Used by the website repository's "Training videos" workflow (its
+`training-videos` archive release) and, once they record videos, by the app release workflows. Tested by
+`node tools/video-publish.test.mjs` (names) and the website repository's `tools/video-tests/attack.mjs`.
+

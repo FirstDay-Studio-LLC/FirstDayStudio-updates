@@ -1,0 +1,115 @@
+# Sends training videos (MP4 files on a GitHub release) to firstdaystudio.app/training-videos/.
+# Called by the website repository's "Training videos" workflow and by app release workflows once their videos are
+# recorded:
+#
+#   videos:
+#     uses: FirstDay-Studio-LLC/FirstDayStudio-updates/.github/workflows/publish-videos-to-site.yml@main
+#     with:
+#       tag: training-videos            # a release in the calling repository
+#       pattern: 'FirstDay*.mp4'        # optional; which of its files (a * is allowed)
+#     secrets:
+#       SITE_PUBLISH_KEY: ${{ secrets.SITE_PUBLISH_KEY }}
+#
+# Same publishing key and signing as the installers (publish-to-site.yml). The website keeps every video it already
+# has: the same file again is skipped, and a different file under an existing name is left alone with a warning
+# (re-recordings carry the new app version in their name, so they never collide). The Help page then plays the
+# newest recording of each video by itself.
+name: Publish training videos to the website
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      pattern:
+        type: string
+        default: 'FirstDay*.mp4'
+      site:
+        type: string
+        default: https://firstdaystudio.app
+      runner:
+        type: string
+        default: '"ubuntu-latest"'
+    secrets:
+      SITE_PUBLISH_KEY:
+        required: false
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ${{ fromJSON(inputs.runner) }}
+    timeout-minutes: 60
+    steps:
+      - name: Publishing key
+        id: key
+        env:
+          KEY: ${{ secrets.SITE_PUBLISH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::warning::SITE_PUBLISH_KEY is not set in this repository, so no videos were sent to the website. Add the same key the app repositories use under Settings > Secrets and variables > Actions."
+            echo "have=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: The publishing script
+        if: steps.key.outputs.have == 'yes'
+        uses: actions/checkout@v4
+        with:
+          repository: FirstDay-Studio-LLC/FirstDayStudio-updates
+          ref: main
+          path: .fdd
+          sparse-checkout: tools
+          persist-credentials: false
+      - name: Download the videos (checked against GitHub's SHA-256 for each file)
+        if: steps.key.outputs.have == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          set -euo pipefail
+          [[ "$PATTERN" =~ ^[A-Za-z0-9*._-]+\.mp4$ ]] || { echo "::error::pattern '$PATTERN' must end in .mp4 and use only letters, digits, . _ - and *"; exit 1; }
+          rm -rf videos && mkdir -p videos   # a self-hosted runner keeps the workspace between runs
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > release.json
+          re="^$(sed -e 's/[.]/\\./g' -e 's/[*]/.*/g' <<<"$PATTERN")\$"
+          jq -r --arg re "$re" '.assets[] | select(.name | test($re)) | .name' release.json > names.txt
+          [ -s names.txt ] || { echo "::notice::No files matching $PATTERN on release $TAG."; exit 0; }
+          while read -r n; do
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$n" -D videos --clobber
+            want=$(jq -r --arg n "$n" '.assets[] | select(.name == $n) | .digest // ""' release.json)
+            got="sha256:$(sha256sum "videos/$n" | cut -d' ' -f1)"
+            if [ -n "$want" ] && [ "$want" != "$got" ]; then echo "::error::$n does not match GitHub's SHA-256"; exit 1; fi
+          done < names.txt
+          wc -l < names.txt
+      - name: Send to the website
+        if: steps.key.outputs.have == 'yes'
+        env:
+          SITE_PUBLISH_KEY: ${{ secrets.SITE_PUBLISH_KEY }}
+          SITE: ${{ inputs.site }}
+        run: |
+          set -uo pipefail
+          [ -s names.txt ] || exit 0
+          failed=0
+          echo "### Training videos sent to $SITE" >> "$GITHUB_STEP_SUMMARY"
+          while read -r n; do
+            out=$(node .fdd/tools/publish-to-site.mjs --site "$SITE" --kind video --file "videos/$n" 2>&1); rc=$?
+            printf '%s\n' "$out"
+            if [ $rc -ne 0 ]; then failed=$((failed+1)); echo "- ❌ $n" >> "$GITHUB_STEP_SUMMARY"
+            elif grep -q '^Published' <<<"$out"; then echo "- ⬆️ $n (new)" >> "$GITHUB_STEP_SUMMARY"
+            elif grep -q '::warning::' <<<"$out"; then echo "- ⚠️ $n (a different file with this name is already there; left alone)" >> "$GITHUB_STEP_SUMMARY"
+            else echo "- ✅ $n (already there)" >> "$GITHUB_STEP_SUMMARY"; fi
+          done < names.txt
+          [ $failed -eq 0 ] || { echo "::error::$failed video(s) could not be sent"; exit 1; }
+      - name: Help page check
+        if: steps.key.outputs.have == 'yes'
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          set -euo pipefail
+          st=$(curl -fsS --max-time 60 "$SITE/wp-json/firstday-videos/v1/status") || { echo "::warning::Could not read $SITE/wp-json/firstday-videos/v1/status"; exit 0; }
+          n=$(jq '.missing | length' <<<"$st"); total=$(jq '.help | length' <<<"$st")
+          echo "### Help page: $((total-n)) of $total videos are on the site" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$n" -gt 0 ]; then
+            echo "::notice::$n of $total Help page videos are still missing: $(jq -r '.missing | join(", ")' <<<"$st")"
+            jq -r '.missing[] | "- missing: " + .' <<<"$st" >> "$GITHUB_STEP_SUMMARY"
+          fi
