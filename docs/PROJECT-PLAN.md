@@ -47,6 +47,10 @@ Tell churches running Display Pro or Lite that a newer version exists, with a li
 
 **Exit:** the feed offers the version that is actually downloadable, with no hand edits. Met 2026-12-01: Display Pro and Lite 2.10.2 releases (runs 46559942239 and 46560027003, "site / upload" green) uploaded the installers, and Update feed run 46566092696 moved the feed to 2.10.2 (`fc45ea1`).
 
+### M2 — Training videos publish themselves (issue #11, Dec 5, 2026)
+- [x] `publish-to-site.mjs --kind video` and reusable `publish-videos-to-site.yml` (release MP4s → the website's signed `/firstday-videos/v1` routes; skips videos already there, never replaces; ends with the Help page's missing list from `/wp-json/firstday-videos/v1/status`). Tests: `node tools/video-publish.test.mjs`; end to end against a local WordPress with the website repo's `tools/video-tests/attack.mjs`.
+- [ ] App release workflows record their training videos and call it (owner choice: record on each release, keep an archive copy in Drive > First Day Studios > Training).
+
 ## 6. Known gaps and risks
 
 - Older installed copies depend on GitHub's redirect from the old `goku2k` raw address.

@@ -4,13 +4,24 @@
 //   SITE_PUBLISH_KEY="-----BEGIN PRIVATE KEY-----..." node publish-to-site.mjs \
 //     --site https://firstdaystudio.app --app pro --platform win --version 2.8.0 --file dist/X.exe \
 //     [--date 2026-11-22] [--notes-file notes.txt] [--tag v2.8.0] [--repo owner/name]
-// Exit 0 when the site serves the file (newly published, or it already had exactly this file).
+// Training videos (the website theme's /firstday-videos/v1 routes, same key and signing):
+//   SITE_PUBLISH_KEY=... node publish-to-site.mjs --site https://firstdaystudio.app --kind video \
+//     --file out/FirstDayDisplayPro-2.13.0-03-static-slides-and-pictures.mp4
+// Exit 0 when the site serves the file (newly published, or it already had exactly this file). For a video, a
+// different file already on the site under the same name is reported as a warning (videos are never replaced).
 import { createHash, createPrivateKey, createPublicKey, randomBytes, sign } from 'node:crypto';
 import { openSync, readSync, closeSync, statSync, readFileSync, createReadStream } from 'node:fs';
-import { extname } from 'node:path';
+import { basename, extname } from 'node:path';
 
 const CHUNK = 4 * 1024 * 1024;
-const NS = '/firstday-downloads/v1';
+const NS_APPS = '/firstday-downloads/v1';
+const NS_VIDEOS = '/firstday-videos/v1';
+
+// Training video names the site accepts (same rule as the theme's inc/video-upload.php).
+export function videoNameOk(name) {
+  return typeof name === 'string' && name.length <= 120 &&
+    /^FirstDay[A-Z][A-Za-z]{1,30}(-(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3}))?-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.mp4$/.test(name);
+}
 
 function args(argv) {
   const out = {};
@@ -57,7 +68,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   const o = args(process.argv.slice(2));
-  for (const k of ['site', 'app', 'platform', 'version', 'file']) if (!o[k]) throw new Error(`--${k} is required`);
+  const video = o.kind === 'video';
+  if (o.kind && !video) throw new Error('--kind must be video (or left out for an installer)');
+  for (const k of video ? ['site', 'file'] : ['site', 'app', 'platform', 'version', 'file']) if (!o[k]) throw new Error(`--${k} is required`);
+  if (video && !videoNameOk(basename(o.file))) throw new Error(`${basename(o.file)} is not a training video name the site accepts`);
+  const NS = video ? NS_VIDEOS : NS_APPS;
   const pem = process.env.SITE_PUBLISH_KEY;
   if (!pem || !pem.includes('PRIVATE KEY')) throw new Error('SITE_PUBLISH_KEY is not set (Settings > Secrets and variables > Actions).');
   const key = createPrivateKey(pem);
@@ -108,15 +123,23 @@ async function main() {
     }
   }
 
-  const begin = await call('begin', {
-    json: true,
-    body: Buffer.from(JSON.stringify({
-      app: o.app, platform: o.platform, ext, version: o.version, size, sha256: sha,
-      date: o.date || new Date().toISOString().slice(0, 10), notes, tag: o.tag || '', repo: o.repo || '',
-    })),
-  });
+  const what = video ? basename(o.file) : `${o.app} ${o.platform} ${o.version}`;
+  const meta = (extra = {}) => Buffer.from(JSON.stringify(video
+    ? { name: basename(o.file), size, sha256: sha, ...extra }
+    : { app: o.app, platform: o.platform, ext, version: o.version, size, sha256: sha,
+        date: o.date || new Date().toISOString().slice(0, 10), notes, tag: o.tag || '', repo: o.repo || '', ...extra }));
+  let begin;
+  try {
+    begin = await call('begin', { json: true, body: meta() });
+  } catch (e) {
+    if (video && /HTTP 409/.test(e.message)) {
+      console.log(`::warning::${what}: ${e.message.replace(/^begin: /, '')} (left as it is)`);
+      return;
+    }
+    throw e;
+  }
   if (begin.status === 'current') {
-    console.log(`The site already serves this exact ${o.app} ${o.platform} ${o.version} file. Nothing to do.`);
+    console.log(`The site already serves this exact ${what} file. Nothing to do.`);
     return;
   }
   const id = begin.upload;
@@ -150,13 +173,11 @@ async function main() {
     fin = await call('finish', { upload: id });
   } catch (e) {
     // The site may have finished but its answer was lost: ask again whether it now serves this file.
-    const again = await call('begin', { json: true, body: Buffer.from(JSON.stringify({
-      app: o.app, platform: o.platform, ext, version: o.version, size, sha256: sha,
-      date: o.date || new Date().toISOString().slice(0, 10), notes, tag: o.tag || '', repo: o.repo || '', check: true })) }).catch(() => null);
+    const again = await call('begin', { json: true, body: meta({ check: true }) }).catch(() => null);
     if (again?.status === 'current') { console.log(`Published (confirmed on a second look).`); return; }
     throw e;
   }
-  console.log(`Published: ${new URL(fin.file, site)} is now ${fin.version}.`);
+  console.log(video ? `Published: ${new URL(fin.file, site)}` : `Published: ${new URL(fin.file, site)} is now ${fin.version}.`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
