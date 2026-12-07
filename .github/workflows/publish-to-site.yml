@@ -11,7 +11,7 @@
 #       version: 2.8.1
 #       files: |                      # one line per file: platform and the release file's name (a * is allowed)
 #         win FirstDayDisplayPro-Setup-2.8.1-licensed.exe
-#       runner: '["self-hosted","Linux","X64","firstday-linux"]'   # optional; default GitHub's ubuntu-latest
+#       runner: '["self-hosted","Linux","X64","firstday-linux"]'   # optional; default is this same self-hosted Linux runner
 #     secrets:
 #       SITE_PUBLISH_KEY: ${{ secrets.SITE_PUBLISH_KEY }}
 #
@@ -43,7 +43,7 @@ on:
         # JSON for runs-on. Private callers pass their self-hosted Linux runner, e.g.
         # '["self-hosted","Linux","X64","firstday-linux"]' (needs git, gh, jq and Node 18+ on the machine).
         type: string
-        default: '"ubuntu-latest"'
+        default: '["self-hosted","Linux","X64","firstday-linux"]'   # was GitHub's ubuntu-latest
     secrets:
       SITE_PUBLISH_KEY:
         required: false
