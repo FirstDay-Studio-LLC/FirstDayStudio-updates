@@ -29,7 +29,7 @@ on:
         default: https://firstdaystudio.app
       runner:
         type: string
-        default: '"ubuntu-latest"'
+        default: '["self-hosted","Linux","X64","firstday-linux"]'   # was GitHub's ubuntu-latest
     secrets:
       SITE_PUBLISH_KEY:
         required: false
