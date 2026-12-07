@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.13.0",
+    "version": "2.14.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Trust on another Mac: the \"For other PCs\" folder now also has Trust-FirstDayDisplayPro.command."
+    "notes": "Import PDF (Presentations tab, Display Pro): each page of a PDF becomes one slide picture that fits the screen, in page order, as a presentation named after the file; the pages' words are kept, and the new search box on the Presentations tab finds presentations by name or by the words on their…"
   },
   "studio": {
-    "version": "2.13.0",
+    "version": "2.14.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Trust on another Mac: the \"For other PCs\" folder now also has Trust-FirstDayDisplayPro.command."
+    "notes": "Import PDF (Presentations tab, Display Pro): each page of a PDF becomes one slide picture that fits the screen, in page order, as a presentation named after the file; the pages' words are kept, and the new search box on the Presentations tab finds presentations by name or by the words on their…"
   },
   "lite": {
-    "version": "2.13.0",
+    "version": "2.14.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "TLS 1.3 for email and web connections (issue #86). The email import no longer forces TLS 1.2, and web requests (FirstDay Sites, license renewal, the PowerPoint add-in's WebView2 download) no longer leave TLS 1.3 out: Windows chooses, which is TLS 1.3 on Windows 11."
+    "notes": "Same version number as FirstDay Display Pro 2.14.0 (Lite does not get Pro's new PowerPoint and song import). Install only inside Program Files (issue #92). The board's service and watchdog run as SYSTEM from the program folder, so a folder made elsewhere (e.g."
   }
 }
