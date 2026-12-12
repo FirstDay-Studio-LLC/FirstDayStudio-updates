@@ -1,13 +1,13 @@
 {
   "pro": {
-    "version": "2.14.0",
+    "version": "2.15.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Import PDF (Presentations tab, Display Pro): each page of a PDF becomes one slide picture that fits the screen, in page order, as a presentation named after the file; the pages' words are kept, and the new search box on the Presentations tab finds presentations by name or by the words on their…"
+    "notes": "Announcement emails add-on code (plan M8 item 7 part 4, issue #433): announcement emails are a paid add-on with their own signed FD1- code (flag bit 2), entered in Announcement emails > Settings > Add-on code and kept in addon-email.key."
   },
   "studio": {
-    "version": "2.14.0",
+    "version": "2.15.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Import PDF (Presentations tab, Display Pro): each page of a PDF becomes one slide picture that fits the screen, in page order, as a presentation named after the file; the pages' words are kept, and the new search box on the Presentations tab finds presentations by name or by the words on their…"
+    "notes": "Announcement emails add-on code (plan M8 item 7 part 4, issue #433): announcement emails are a paid add-on with their own signed FD1- code (flag bit 2), entered in Announcement emails > Settings > Add-on code and kept in addon-email.key."
   },
   "lite": {
     "version": "2.14.0",
