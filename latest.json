@@ -10,8 +10,8 @@
     "notes": "Announcement emails add-on code (plan M8 item 7 part 4, issue #433): announcement emails are a paid add-on with their own signed FD1- code (flag bit 2), entered in Announcement emails > Settings > Add-on code and kept in addon-email.key."
   },
   "lite": {
-    "version": "2.14.0",
+    "version": "2.15.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Same version number as FirstDay Display Pro 2.14.0 (Lite does not get Pro's new PowerPoint and song import). Install only inside Program Files (issue #92). The board's service and watchdog run as SYSTEM from the program folder, so a folder made elsewhere (e.g."
+    "notes": "Display Lite has a new app icon; otherwise it works the same as 2.14.0. Same version number as FirstDay Display Pro 2.15.0 (Lite does not get Pro's new features)."
   }
 }
