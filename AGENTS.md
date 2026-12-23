@@ -52,3 +52,9 @@ Use agent/<agent>/<issue> branches and one PR per claim. No force push or direct
 - Execute authorized work; preserve coordination, branch, testing and release safeguards. Do not repeatedly request already-granted approval.
 - Provide exact commit/PR/file links and test evidence. Distinguish completed, attempted, pending, failed and unverified. Report exact-head tests, integration and independently verified deployed version; source publication is not deployment verification.
 - Every progress report must include concrete changes, evidence, tests (passed/failed/not run), integration/deployment state, actual blockers and remedies, and necessary human action. Disclose assumptions, limitations and decisions not explicitly authorized. Never invent evidence or guarantee future execution or perfect compliance. Correct inaccurate reports promptly.
+
+## Branding and marketing files (owner, Dec 23, 2026)
+
+The full set of logos, app icons, banners and store pictures for every FirstDay and SouthernStar product is in the owner's Google Drive, folder "FirstDay Studio Secured" > "Marketing" (private).
+This repository keeps the copies it builds from. When a logo, icon or store picture here is added or changed, put the
+approved version in that folder too. If you cannot reach the folder, say so in the pull request.
