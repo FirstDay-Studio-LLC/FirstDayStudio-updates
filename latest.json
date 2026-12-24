@@ -1,13 +1,13 @@
 {
   "pro": {
-    "version": "2.15.0",
+    "version": "2.16.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Announcement emails add-on code (plan M8 item 7 part 4, issue #433): announcement emails are a paid add-on with their own signed FD1- code (flag bit 2), entered in Announcement emails > Settings > Add-on code and kept in addon-email.key."
+    "notes": "Videos and sound are converted once when you add them (issue #483): the app no longer carries the H.264, HEVC and AAC codecs. Windows or the Mac reads each MP4, M4V, MOV, M4A or AAC file once, and the app plays the copy it makes. The Media tab shows how far it is."
   },
   "studio": {
-    "version": "2.15.0",
+    "version": "2.16.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Announcement emails add-on code (plan M8 item 7 part 4, issue #433): announcement emails are a paid add-on with their own signed FD1- code (flag bit 2), entered in Announcement emails > Settings > Add-on code and kept in addon-email.key."
+    "notes": "Videos and sound are converted once when you add them (issue #483): the app no longer carries the H.264, HEVC and AAC codecs. Windows or the Mac reads each MP4, M4V, MOV, M4A or AAC file once, and the app plays the copy it makes. The Media tab shows how far it is."
   },
   "lite": {
     "version": "2.16.0",
