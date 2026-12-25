@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.16.0",
+    "version": "2.17.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Videos and sound are converted once when you add them (issue #483): the app no longer carries the H.264, HEVC and AAC codecs. Windows or the Mac reads each MP4, M4V, MOV, M4A or AAC file once, and the app plays the copy it makes. The Media tab shows how far it is."
+    "notes": "Worship is easier for a first-time volunteer (issue #490): A note says when something is live but no Audience screen is open, with a button that opens one. A PC that only feeds a stream can turn the note off. Undo for an item taken off the schedule."
   },
   "studio": {
-    "version": "2.16.0",
+    "version": "2.17.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Videos and sound are converted once when you add them (issue #483): the app no longer carries the H.264, HEVC and AAC codecs. Windows or the Mac reads each MP4, M4V, MOV, M4A or AAC file once, and the app plays the copy it makes. The Media tab shows how far it is."
+    "notes": "Worship is easier for a first-time volunteer (issue #490): A note says when something is live but no Audience screen is open, with a button that opens one. A PC that only feeds a stream can turn the note off. Undo for an item taken off the schedule."
   },
   "lite": {
-    "version": "2.16.0",
+    "version": "2.17.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Easy full screen (issue #109, at the owner's request): a Full screen button beside \"Open audience screen\" makes the audience screen fill its monitor, or go back to a window, without touching that monitor (Chrome and Edge)."
+    "notes": "Same version number as FirstDay Display Pro 2.17.0. License codes are the only way to license Display Lite for now (issue #120): licensing a PC through a FirstDay Sites plan is switched off until FirstDay Sites launches. No church has been licensed that way."
   }
 }
