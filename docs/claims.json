@@ -55,9 +55,10 @@
       "acceptance_tests": [
         "run the step with a stand-in publisher under bash -e"
       ],
-      "status": "active",
+      "status": "merged",
       "claimed_at": "2026-12-25T14:41:27Z",
-      "expires_at": "2026-12-27T14:41:27Z"
+      "expires_at": "2026-12-27T14:41:27Z",
+      "merge_commit": "c15a2fcdbae71f88a2c0ed035678bd4c7eac5c99"
     }
   ]
 }
