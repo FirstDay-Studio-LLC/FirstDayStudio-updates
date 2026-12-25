@@ -92,7 +92,8 @@ jobs:
           failed=0
           echo "### Training videos sent to $SITE" >> "$GITHUB_STEP_SUMMARY"
           while read -r n; do
-            out=$(node .fdd/tools/publish-to-site.mjs --site "$SITE" --kind video --file "videos/$n" 2>&1); rc=$?
+            rc=0   # "|| rc=$?" below: the runner starts this with bash -e, where a plain failure would end the step here
+            out=$(node .fdd/tools/publish-to-site.mjs --site "$SITE" --kind video --file "videos/$n" 2>&1) || rc=$?
             printf '%s\n' "$out"
             if [ $rc -ne 0 ]; then failed=$((failed+1)); echo "- ❌ $n" >> "$GITHUB_STEP_SUMMARY"
             elif grep -q '^Published' <<<"$out"; then echo "- ⬆️ $n (new)" >> "$GITHUB_STEP_SUMMARY"

@@ -49,6 +49,7 @@ Tell churches running Display Pro or Lite that a newer version exists, with a li
 
 ### M2 — Training videos publish themselves (issue #11, Dec 5, 2026)
 - [x] `publish-to-site.mjs --kind video` and reusable `publish-videos-to-site.yml` (release MP4s → the website's signed `/firstday-videos/v1` routes; skips videos already there, never replaces; ends with the Help page's missing list from `/wp-json/firstday-videos/v1/status`). Tests: `node tools/video-publish.test.mjs`; end to end against a local WordPress with the website repo's `tools/video-tests/attack.mjs`.
+- [x] Dec 25, 2026 (issue #16): one video that can't be sent no longer stops the ones after it, and its error is shown (the runner's `bash -e` ended the step first).
 - [ ] App release workflows record their training videos and call it (owner choice: record on each release, keep an archive copy in Drive > First Day Studios > Training).
 
 ## 6. Known gaps and risks
