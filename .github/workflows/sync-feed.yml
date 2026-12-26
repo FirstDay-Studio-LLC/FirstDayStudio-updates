@@ -28,9 +28,12 @@ jobs:
       - name: Compare the site's manifest with latest.json
         id: sync
         run: |
+          # The result is written first, so a problem with one edition does not hold back the other one below.
           set -o pipefail
-          node tools/sync-feed.mjs | tee sync.log
+          rc=0
+          node tools/sync-feed.mjs | tee sync.log || rc=$?
           echo "result=$(tail -n 1 sync.log)" >> "$GITHUB_OUTPUT"
+          exit $rc
       - name: Commit the new feed
         # Also after a problem with one edition (the step above fails then), so the other edition still moves forward.
         if: always() && steps.sync.outputs.result == 'changed'

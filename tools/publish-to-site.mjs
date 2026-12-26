@@ -148,7 +148,7 @@ async function main() {
 
   const fd = openSync(o.file, 'r');
   try {
-    let off = 0, lastPct = -1;
+    let off = 0, lastPct = -1, best = 0, stuck = 0;
     while (off < size) {
       const n = Math.min(step, size - off);
       const buf = Buffer.alloc(n);
@@ -158,6 +158,10 @@ async function main() {
         const have = Number(r.resume);
         if (!Number.isSafeInteger(have) || have < 0 || have > size) throw new Error('The site answered with a bad offset.');
         console.log(`  the site has ${have} bytes; continuing from there`);
+        stuck = have > best ? 0 : stuck + 1;
+        best = Math.max(best, have);
+        if (stuck >= 5) throw new Error(`The site keeps asking to continue from ${have} bytes; stopped. Try again later.`);
+        await new Promise((ok) => setTimeout(ok, 1000 * stuck));
         off = have;
         continue;
       }

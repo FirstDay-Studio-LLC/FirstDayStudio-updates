@@ -29,8 +29,21 @@ async function get(path) {
   const u = new URL(path, site);
   u.searchParams.set('nocache', String(Date.now()));
   const r = await fetch(u, { redirect: 'error', headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(600000) });
-  if (!r.ok) throw new Error(`${u.pathname}: HTTP ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(`${u.pathname}: HTTP ${r.status}`), { status: r.status });
   return r;
+}
+
+async function check(versioned, size, sha256) {
+  const r = await get(versioned);
+  const h = createHash('sha256');
+  let n = 0;
+  for await (const c of r.body) {
+    n += c.length;
+    if (n > size) throw new Error(`${versioned} is larger than the manifest says`);
+    h.update(c);
+  }
+  const got = h.digest('hex');
+  if (n !== size || got !== sha256) throw new Error(`${versioned} does not match the manifest (size ${n}, SHA-256 ${got}); not touching the feed.`);
 }
 
 async function main() {
@@ -38,6 +51,7 @@ async function main() {
   try {
     manifest = await (await get('/downloads/manifest.json')).json();
   } catch (e) {
+    if (e.status !== 404) throw new Error(`The site did not answer with its manifest (${e.message}).`);
     console.log(`No manifest on the site yet (${e.message}); nothing to do.`);
     console.log('unchanged');
     return;
@@ -45,6 +59,7 @@ async function main() {
   const feed = JSON.parse(readFileSync(feedPath, 'utf8'));
   let changed = false;
   const problems = [];
+  const checked = new Map(); // installer -> its check, so the same file is downloaded once for both of its names
 
   for (const [key, app] of Object.entries(FEED)) {
     try {
@@ -59,16 +74,9 @@ async function main() {
       if (!newer(version, cur)) { console.log(`${key}: feed ${cur}, site ${version}: nothing to do`); continue; }
 
       console.log(`${key}: the site serves ${version} (feed has ${cur}); checking ${versioned}`);
-      const r = await get(versioned);
-      const h = createHash('sha256');
-      let n = 0;
-      for await (const c of r.body) {
-        n += c.length;
-        if (n > size) throw new Error(`${versioned} is larger than the manifest says`);
-        h.update(c);
-      }
-      const got = h.digest('hex');
-      if (n !== size || got !== sha256) throw new Error(`${versioned} does not match the manifest (size ${n}, SHA-256 ${got}); not touching the feed.`);
+      const file = `${versioned} ${size} ${sha256}`;
+      if (!checked.has(file)) checked.set(file, check(versioned, size, sha256));
+      await checked.get(file);
 
       let text = String(notes || '').replace(/\s+/g, ' ').trim();
       if (!text) text = `Version ${version}.`;
