@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.17.0",
+    "version": "2.18.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Worship is easier for a first-time volunteer (issue #490): A note says when something is live but no Audience screen is open, with a button that opens one. A PC that only feeds a stream can turn the note off. Undo for an item taken off the schedule."
+    "notes": "The Announcements page is easier to find your way around (issue #502): A strip above the announcements shows what is on the audience screen now, with a small picture, what comes next and when, and a button that opens that slide for editing. It also says when worship is on the screen instead."
   },
   "studio": {
-    "version": "2.17.0",
+    "version": "2.18.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Worship is easier for a first-time volunteer (issue #490): A note says when something is live but no Audience screen is open, with a button that opens one. A PC that only feeds a stream can turn the note off. Undo for an item taken off the schedule."
+    "notes": "The Announcements page is easier to find your way around (issue #502): A strip above the announcements shows what is on the audience screen now, with a small picture, what comes next and when, and a button that opens that slide for editing. It also says when worship is on the screen instead."
   },
   "lite": {
-    "version": "2.17.0",
+    "version": "2.18.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Same version number as FirstDay Display Pro 2.17.0. License codes are the only way to license Display Lite for now (issue #120): licensing a PC through a FirstDay Sites plan is switched off until FirstDay Sites launches. No church has been licensed that way."
+    "notes": "Same version number as FirstDay Display Pro 2.18.0. The full control screen fits a phone: it used to scroll far sideways. Password, email, web address and date boxes look like the other boxes, and a greyed-out button in the top bar no longer looks brighter than one that works."
   }
 }
