@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.19.0",
+    "version": "2.20.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "This PC answers the FirstDay Display for TV app (Google TV, coming to Google Play) when it looks for a computer on the church's network, so nobody has to type an address with a TV remote. The list of open screens names the app."
+    "notes": "TVs find this PC on whatever port you pick in Setup, also when Display Lite is on the same PC. Before, they looked on 8443 to 8445 only. The sign-in page names the port you picked in Setup, instead of always 8443. A FirstDay Sites address with plain http:// is taken only on the church's own network."
   },
   "studio": {
-    "version": "2.19.0",
+    "version": "2.20.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "This PC answers the FirstDay Display for TV app (Google TV, coming to Google Play) when it looks for a computer on the church's network, so nobody has to type an address with a TV remote. The list of open screens names the app."
+    "notes": "TVs find this PC on whatever port you pick in Setup, also when Display Lite is on the same PC. Before, they looked on 8443 to 8445 only. The sign-in page names the port you picked in Setup, instead of always 8443. A FirstDay Sites address with plain http:// is taken only on the church's own network."
   },
   "lite": {
-    "version": "2.19.0",
+    "version": "2.20.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Same version number as FirstDay Display Pro 2.19.0. This PC answers the FirstDay Display for TV app (Google TV, coming to Google Play) when it looks for a computer on the church's network, so nobody has to type an address with a TV remote."
+    "notes": "Same version number as FirstDay Display Pro 2.20.0. When Windows has the network set to Public, where phones, TVs and other PCs cannot connect, FirstDay Display Lite now says so on this PC, with the setting to change: on the Announcements page and under Phone remote."
   }
 }
