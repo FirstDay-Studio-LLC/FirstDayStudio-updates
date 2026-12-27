@@ -52,7 +52,7 @@ As checked on Dec 1, 2026; the status line above is newer.
 ### M2 — Training videos publish themselves (issue #11, Dec 5, 2026)
 - [x] `publish-to-site.mjs --kind video` and reusable `publish-videos-to-site.yml` (release MP4s → the website's signed `/firstday-videos/v1` routes; skips videos already there, never replaces; ends with the Help page's missing list from `/wp-json/firstday-videos/v1/status`). Tests: `node tools/video-publish.test.mjs`; end to end against a local WordPress with the website repo's `tools/video-tests/attack.mjs`.
 - [x] Dec 25, 2026 (issue #16): one video that can't be sent no longer stops the ones after it, and its error is shown (the runner's `bash -e` ended the step first).
-- [ ] App release workflows record their training videos and call it (owner choice: record on each release, keep an archive copy in Drive > First Day Studios > Training).
+- [x] App release workflows record their training videos and call it (Display Pro, Lite, Preach and the Sermon Uploader; list in FirstDaysStudios-HomeSite `docs/PROJECT-PLAN.md`) (owner choice: record on each release, keep an archive copy in Drive > First Day Studios > Training).
 
 ## 6. Known gaps and risks
 
