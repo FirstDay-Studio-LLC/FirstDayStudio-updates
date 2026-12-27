@@ -18,7 +18,7 @@ When the `version` for an edition is newer than the copy a church is running, it
 ## Automatic publishing
 New installers reach the website, and this feed, without anyone uploading files:
 
-1. A release workflow in FirstDayDisplayPro (Display Pro, Slides), FirstDayStudioLite or FirstDaySites (Sermon Uploader)
+1. A release workflow in FirstDayDisplayPro, FirstDayStudioLite, FirstDaySlides (FirstDay Preach) or FirstDaySites (Sermon Uploader)
    publishes its GitHub release, then calls `.github/workflows/publish-to-site.yml` here. That job downloads the
    release's installer (checked against GitHub's SHA-256), and `tools/publish-to-site.mjs` sends it to
    firstdaystudio.app in signed 4 MB pieces. The site's FirstDay Downloads plugin checks the size, SHA-256 and file
@@ -29,9 +29,8 @@ New installers reach the website, and this feed, without anyone uploading files:
    site, checks it matches, and only then commits the new `version` and `notes` here. It never moves backwards and
    never changes `url`.
 
-Setup: Settings > FirstDay Downloads on the website makes the publishing key. Its private half goes into the
-repository secret `SITE_PUBLISH_KEY` of FirstDayDisplayPro, FirstDayStudioLite and FirstDaySites; the website keeps only
-the public half. Without the secret, release workflows just print a notice.
+Setup: Settings > FirstDay Downloads on the website makes the publishing key. Its private half is the organization
+secret `SITE_PUBLISH_KEY` (since Dec 25, 2026); the website keeps only the public half. Without the secret, release workflows just print a notice.
 
 Callers use `publish-to-site.yml@main`, so a change here changes every app's publishing: review it like release code.
 
