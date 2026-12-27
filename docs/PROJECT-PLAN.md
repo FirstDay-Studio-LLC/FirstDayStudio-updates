@@ -1,6 +1,6 @@
 # FirstDay update feed — Shared Project Plan
 
-**Status:** Live feed, M0 and M1 complete. `latest.json` offers 2.10.2 for Display Pro (`pro`, and `studio` for older copies) and Display Lite (`lite`), moved automatically by the Update feed workflow after the 2.10.2 releases uploaded their installers to firstdaystudio.app.
+**Status:** Live feed, M0 and M1 complete. `latest.json` offers the newest Display Pro (`pro`, and `studio` for older copies) and Display Lite (`lite`), moved automatically by the Update feed workflow after each release uploads its installers to firstdaystudio.app (2.20.0 on Dec 27, 2026). Since Dec 26 the workflow tries again when the website drops the connection (#19).
 **Audience:** Claude, ChatGPT, Codex, human contributors.
 **Owner action required:** repository visibility or organization settings. (`SITE_PUBLISH_KEY` was added on 2026-11-30.)
 **Code location:** `FirstDay-Studio-LLC/FirstDayStudio-updates`, branch `main` (`latest.json`, `tools/`, `.github/workflows/`). This repository is **public**.
@@ -13,6 +13,8 @@ This is part of FirstDay Display Pro and Display Lite. Their full plans are `doc
 Tell churches running Display Pro or Lite that a newer version exists, with a link to the installer, without any sign-in; and publish each release's installer to firstdaystudio.app automatically.
 
 ## 2. Current verified baseline
+
+As checked on Dec 1, 2026; the status line above is newer.
 
 - `latest.json`: `pro`, `studio` and `lite` at 2.10.2, all pointing to `https://firstdaystudio.app/#download` (commit `fc45ea1` by github-actions, Update feed run 46566092696, 2026-12-01 03:06 UTC, success).
 - Display Pro `main` reads the organization address and the `pro` key, falling back to `studio` (`app/web/announcements.html`, `UPDATE_URL`). Display Lite `main` reads the organization address (`src/announcement-board.html`).
