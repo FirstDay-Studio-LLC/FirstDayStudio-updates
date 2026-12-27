@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.18.0",
+    "version": "2.19.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "The Announcements page is easier to find your way around (issue #502): A strip above the announcements shows what is on the audience screen now, with a small picture, what comes next and when, and a button that opens that slide for editing. It also says when worship is on the screen instead."
+    "notes": "This PC answers the FirstDay Display for TV app (Google TV, coming to Google Play) when it looks for a computer on the church's network, so nobody has to type an address with a TV remote. The list of open screens names the app."
   },
   "studio": {
-    "version": "2.18.0",
+    "version": "2.19.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "The Announcements page is easier to find your way around (issue #502): A strip above the announcements shows what is on the audience screen now, with a small picture, what comes next and when, and a button that opens that slide for editing. It also says when worship is on the screen instead."
+    "notes": "This PC answers the FirstDay Display for TV app (Google TV, coming to Google Play) when it looks for a computer on the church's network, so nobody has to type an address with a TV remote. The list of open screens names the app."
   },
   "lite": {
-    "version": "2.18.0",
+    "version": "2.19.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Same version number as FirstDay Display Pro 2.18.0. The full control screen fits a phone: it used to scroll far sideways. Password, email, web address and date boxes look like the other boxes, and a greyed-out button in the top bar no longer looks brighter than one that works."
+    "notes": "Same version number as FirstDay Display Pro 2.19.0. This PC answers the FirstDay Display for TV app (Google TV, coming to Google Play) when it looks for a computer on the church's network, so nobody has to type an address with a TV remote."
   }
 }
