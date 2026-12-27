@@ -12,6 +12,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // kept for copies from before the rename (2.8.0 and older read it).
 const FEED = { pro: 'pro', studio: 'pro', lite: 'lite' };
 const MAX = 800 * 1024 * 1024;
+// The site sometimes refuses a connection from GitHub's machines for a moment: how long to wait before each new try.
+const WAITS = process.env.FDD_RETRY_MS ? Array(4).fill(Number(process.env.FDD_RETRY_MS)) : [5000, 15000, 30000, 60000];
 
 const opt = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (i % 2 ? a : [...a, [v.replace(/^--/, ''), all[i + 1]]]), []));
 const site = new URL(opt.site || 'https://firstdaystudio.app');
@@ -28,9 +30,20 @@ const newer = (a, b) => {
 async function get(path) {
   const u = new URL(path, site);
   u.searchParams.set('nocache', String(Date.now()));
-  const r = await fetch(u, { redirect: 'error', headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(600000) });
-  if (!r.ok) throw Object.assign(new Error(`${u.pathname}: HTTP ${r.status}`), { status: r.status });
-  return r;
+  for (let attempt = 1; ; attempt++) {
+    let problem;
+    try {
+      const r = await fetch(u, { redirect: 'error', headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(600000) });
+      if (r.ok) return r;
+      problem = Object.assign(new Error(`${u.pathname}: HTTP ${r.status}`), { status: r.status });
+    } catch (e) {
+      // fetch only says "fetch failed"; the reason (refused, reset, timed out) is in its cause
+      problem = new Error(`${u.pathname}: ${[e.message, e.cause?.code || e.cause?.message].filter(Boolean).join(', ')}`);
+    }
+    if ((problem.status && problem.status < 500 && problem.status !== 429) || attempt > WAITS.length) throw problem;
+    console.log(`${problem.message}; trying again (${attempt} of ${WAITS.length})`);
+    await new Promise((ok) => setTimeout(ok, WAITS[attempt - 1]));
+  }
 }
 
 async function check(versioned, size, sha256) {
