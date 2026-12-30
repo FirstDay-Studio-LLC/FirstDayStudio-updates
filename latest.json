@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.20.0",
+    "version": "2.21.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "TVs find this PC on whatever port you pick in Setup, also when Display Lite is on the same PC. Before, they looked on 8443 to 8445 only. The sign-in page names the port you picked in Setup, instead of always 8443. A FirstDay Sites address with plain http:// is taken only on the church's own network."
+    "notes": "Imports older PowerPoint files, and can be licensed through a church's FirstDay Sites plan. FirstDay Sites licenses. When a church's FirstDay Sites plan includes FirstDay Display Pro, an administrator can link the PC to Sites on the license page instead of typing a License Code."
   },
   "studio": {
-    "version": "2.20.0",
+    "version": "2.21.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "TVs find this PC on whatever port you pick in Setup, also when Display Lite is on the same PC. Before, they looked on 8443 to 8445 only. The sign-in page names the port you picked in Setup, instead of always 8443. A FirstDay Sites address with plain http:// is taken only on the church's own network."
+    "notes": "Imports older PowerPoint files, and can be licensed through a church's FirstDay Sites plan. FirstDay Sites licenses. When a church's FirstDay Sites plan includes FirstDay Display Pro, an administrator can link the PC to Sites on the license page instead of typing a License Code."
   },
   "lite": {
-    "version": "2.20.0",
+    "version": "2.21.0",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Same version number as FirstDay Display Pro 2.20.0. When Windows has the network set to Public, where phones, TVs and other PCs cannot connect, FirstDay Display Lite now says so on this PC, with the setting to change: on the Announcements page and under Phone remote."
+    "notes": "Same version number as FirstDay Display Pro 2.21.0. Can be licensed through a church's FirstDay Sites plan. FirstDay Sites licenses. When a church's FirstDay Sites plan includes FirstDay Display Lite, an administrator can link the PC to Sites on the license page instead of typing a License Code."
   }
 }
