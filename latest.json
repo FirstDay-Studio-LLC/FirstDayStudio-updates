@@ -1,17 +1,17 @@
 {
   "pro": {
-    "version": "2.21.0",
+    "version": "2.21.1",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Imports older PowerPoint files, and can be licensed through a church's FirstDay Sites plan. FirstDay Sites licenses. When a church's FirstDay Sites plan includes FirstDay Display Pro, an administrator can link the PC to Sites on the license page instead of typing a License Code."
+    "notes": "Fixes from a full check of the program. When two people change the announcements or a service at the same time, both keep their changes. Words typed just before a button is pressed are kept too, and an edit that could not be sent is sent again."
   },
   "studio": {
-    "version": "2.21.0",
+    "version": "2.21.1",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Imports older PowerPoint files, and can be licensed through a church's FirstDay Sites plan. FirstDay Sites licenses. When a church's FirstDay Sites plan includes FirstDay Display Pro, an administrator can link the PC to Sites on the license page instead of typing a License Code."
+    "notes": "Fixes from a full check of the program. When two people change the announcements or a service at the same time, both keep their changes. Words typed just before a button is pressed are kept too, and an edit that could not be sent is sent again."
   },
   "lite": {
-    "version": "2.21.0",
+    "version": "2.21.1",
     "url": "https://firstdaystudio.app/#download",
-    "notes": "Same version number as FirstDay Display Pro 2.21.0. Can be licensed through a church's FirstDay Sites plan. FirstDay Sites licenses. When a church's FirstDay Sites plan includes FirstDay Display Lite, an administrator can link the PC to Sites on the license page instead of typing a License Code."
+    "notes": "Same version number as FirstDay Display Pro 2.21.1. When two people change the announcements at the same time, both keep their changes. A date can be typed on the keyboard, and the slides on the screens change at midnight."
   }
 }
